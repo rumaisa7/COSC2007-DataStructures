@@ -1,0 +1,41 @@
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.geom.GeneralPath;
+
+public class HeartShape extends JPanel {
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        Graphics2D g2d = (Graphics2D) g;
+
+        // Set the color to red for the heart
+        g2d.setColor(Color.RED);
+
+        // Create a path for the heart shape
+        GeneralPath heart = new GeneralPath();
+        heart.moveTo(200, 200); // Starting point at the bottom of the heart
+
+        // Create the left side of the heart
+        heart.curveTo(200, 150, 100, 100, 100, 200);
+
+        // Create the right side of the heart
+        heart.curveTo(100, 300, 200, 350, 200, 250);
+
+        // Complete the heart by closing the shape
+        heart.closePath();
+
+        // Fill the heart shape
+        g2d.fill(heart);
+    }
+
+    public static void main(String[] args) {
+        JFrame frame = new JFrame();
+        HeartShape panel = new HeartShape();
+        frame.add(panel);
+        frame.setSize(400, 400);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setVisible(true);
+    }
+}

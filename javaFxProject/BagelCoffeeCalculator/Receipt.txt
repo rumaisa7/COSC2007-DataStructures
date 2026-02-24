@@ -1,0 +1,5 @@
+Sheridan Bagel Shop Receipt
+-----------------------------
+Subtotal: $4.00
+Tax: $0.52
+Total: $4.52

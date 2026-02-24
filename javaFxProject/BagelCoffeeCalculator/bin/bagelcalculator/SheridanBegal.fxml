@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.*?>
+<?import javafx.scene.control.*?>
+<?import java.lang.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox alignment="CENTER" layoutX="14.0" layoutY="32.0" prefHeight="101.0" prefWidth="231.0" style="-fx-border-color: black;">
+         <children>
+            <RadioButton mnemonicParsing="false" text="White($1.25)">
+               <toggleGroup>
+                  <ToggleGroup fx:id="bagelToggleGroup" />
+               </toggleGroup></RadioButton>
+            <RadioButton mnemonicParsing="false" text="Whole Wheat ($1.50)" toggleGroup="$bagelToggleGroup" />
+         </children>
+      </VBox>
+      <VBox alignment="CENTER" layoutX="338.0" layoutY="41.0" prefHeight="115.0" prefWidth="231.0" style="-fx-border-color: black;">
+         <children>
+            <RadioButton mnemonicParsing="false" text="None">
+               <toggleGroup>
+                  <ToggleGroup fx:id="coffeeToggleGroup" />
+               </toggleGroup></RadioButton>
+            <RadioButton mnemonicParsing="false" text="Regular Coffee ($1.25)" toggleGroup="$coffeeToggleGroup" />
+            <RadioButton mnemonicParsing="false" text="Cappuccino ($2.00)" toggleGroup="$coffeeToggleGroup" />
+            <RadioButton mnemonicParsing="false" text="Café au Lait ($1.75)" toggleGroup="$coffeeToggleGroup" />
+            <TitledPane animated="false" text="Price">
+              <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+              </content>
+            </TitledPane>
+            <TextField />
+         </children>
+      </VBox>
+      <VBox alignment="CENTER" layoutX="53.0" layoutY="128.0" prefHeight="200.0" prefWidth="250.0" style="-fx-border-color: black;" styleClass="Pick Your Toppings">
+         <children>
+            <TitledPane animated="false" prefHeight="42.0" prefWidth="120.0" text="Pick Your Toppings">
+              <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+              </content>
+            </TitledPane>
+            <CheckBox mnemonicParsing="false" text="Cream Cheese ($0.50)" />
+            <CheckBox mnemonicParsing="false" text="Butter ($0.25)" />
+            <CheckBox mnemonicParsing="false" text="Blueberry Jam ($0.75)" />
+            <CheckBox mnemonicParsing="false" text="Raspberry Jam ($0.75)" />
+            <CheckBox mnemonicParsing="false" text="Peach Jelly ($0.75)" />
+         </children>
+      </VBox>
+      <VBox layoutX="360.0" layoutY="156.0" prefHeight="142.0" prefWidth="167.0" style="-fx-border-color: black;">
+         <children>
+            <HBox prefHeight="38.0" prefWidth="167.0">
+               <children>
+                  <Label text="subtotal" />
+                  <TextField prefHeight="31.0" prefWidth="109.0" />
+               </children>
+            </HBox>
+            <HBox prefHeight="51.0" prefWidth="169.0">
+               <children>
+                  <Label text="tax" />
+                  <TextField prefHeight="31.0" prefWidth="111.0" />
+               </children>
+            </HBox>
+            <HBox prefHeight="0.0" prefWidth="165.0">
+               <children>
+                  <Label text="total" />
+                  <TextField prefHeight="31.0" prefWidth="102.0" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      <Button layoutX="153.0" layoutY="328.0" mnemonicParsing="false" style="-fx-border-color: black;" text="Reset Form" />
+      <Button layoutX="53.0" layoutY="328.0" mnemonicParsing="false" style="-fx-border-color: black;" text="Calculate Total" />
+      <Button layoutX="238.0" layoutY="328.0" mnemonicParsing="false" style="-fx-border-color: black;" text="PrintReceiptFile" />
+      <Button layoutX="360.0" layoutY="328.0" mnemonicParsing="false" style="-fx-border-color: black;" text="PrintReceiptPrinter" />
+      <Button layoutX="462.0" layoutY="321.0" mnemonicParsing="false" style="-fx-border-color: black;" text="Exit System" />
+      <Label layoutX="45.0" layoutY="22.0" prefHeight="21.0" prefWidth="102.0" style="-fx-background-color: white;" text="Pick A bagel" />
+      <Label layoutX="436.0" layoutY="31.0" style="-fx-background-color: white;" text="Want Coffe with That?" />
+   </children>
+</AnchorPane>

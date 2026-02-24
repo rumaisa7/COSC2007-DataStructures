@@ -1,0 +1,10 @@
+Bagel: White ($1.25)
+Coffee: Regular Coffee ($1.25)
+Toppings:
+ - Cream Cheese ($0.50)
+ - Butter ($0.25)
+
+Price Summary:
+Subtotal: $3.25
+Sales Tax (13%): $0.42
+Total: $3.67

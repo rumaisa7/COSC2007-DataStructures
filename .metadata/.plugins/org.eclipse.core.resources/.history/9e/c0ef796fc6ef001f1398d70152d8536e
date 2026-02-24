@@ -1,0 +1,61 @@
+
+public class BankAccount {
+
+	private double balance; // Encapsulation principle: The variable balance is declared private, meaning it cannot be accessed or modified directly from outside the class
+
+	public BankAccount(double initialBalance) { // This is a constructor, which is automatically called when a BankAccount object is created, It initializes the balance when an object is created
+
+	if (initialBalance >= 0) {
+		this.balance = initialBalance ;
+	} else {
+		System.out.println("Invalid balance. Setting to 0.");
+		this.balance = 0;  // If initialBalance is valid (≥ 0) → Assign it to balance,If initialBalance is negative → Print a message and set balance = 0
+	}
+	}
+	    public void deposit(double amount) { // Encapsulated method to allow controlled modification of balance
+
+		if (amount > 0 ) {
+			balance += amount;
+			System.out.println ("Deposited: $ + amount ");
+		} else { 
+			System.out.println ("Invalid deposit amount."); 
+			
+			// Validation check: The deposit amount must be greater than 0.
+			// If valid → Add amount to balance and display confirmation
+			// If invalid → Show an error message
+			
+			public void withdraw(double amount) {
+		
+
+		        if (amount > 0 && amount <= balance) {
+		            balance -= amount;
+		            System.out.println("Withdrawn: $" + amount);
+		        } else {
+		            System.out.println("Insufficient funds or invalid amount."); }
+		            // Validation check:
+		            // The withdrawal amount must be greater than 0.
+		            // The withdrawal amount must not exceed the available balance.
+		            // If both conditions are met → Deduct the amount from balance and print a confirmation.
+		            // If not → Print an error message.
+
+		            
+		            public double getBalance() {
+		                return balance;
+		                
+		                public class EncapsulationExample {
+		                    public static void main(String[] args) {
+		            
+		  BankAccount myAccount = new BankAccount(1000); // Creates an instance of BankAccount with an initial balance of $1000
+		  myAccount.deposit(500);
+	      myAccount.withdraw(200);
+	      System.out.println("Final Balance: $" + myAccount.getBalance());
+
+	      myAccount.withdraw(2000);
+		                    }
+		                }
+
+			}
+		        
+	    }
+	
+

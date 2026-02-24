@@ -1,0 +1,12 @@
+import java.util.Scanner;
+
+public class MainClass {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		System.out.println("Taking input From the user");
+		Scanner sc  = new Scanner(System.in) ;
+		
+			}
+
+}

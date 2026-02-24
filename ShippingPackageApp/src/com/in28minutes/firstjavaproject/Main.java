@@ -1,0 +1,24 @@
+package com.in28minutes.firstjavaproject;
+
+public class Main {
+    public static void main(String[] args) {
+        Package p1 = new Package(5.0, 'A');
+        Package p2 = new Package(12.0, 'T');
+        Package p3 = new Package(18.0, 'M');
+
+        System.out.println("Displaying Package details:");
+        p1.display();
+        p2.display();
+        p3.display();
+
+        InsuredPackage ip1 = new InsuredPackage(5.0, 'A');
+        InsuredPackage ip2 = new InsuredPackage(12.0, 'T');
+        InsuredPackage ip3 = new InsuredPackage(18.0, 'M');
+
+        System.out.println("\nDisplaying InsuredPackage details:");
+        ip1.display();
+        ip2.display();
+        ip3.display();
+    }
+}
+

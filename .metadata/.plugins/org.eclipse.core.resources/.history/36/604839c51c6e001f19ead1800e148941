@@ -1,0 +1,80 @@
+package com.in28minutes.firstjavaproject;
+
+
+
+public class Rectangle {
+    // Define a constant for the default value of length and width
+    private static final int DEFAULT_SIZE = 10;
+    
+    // Private data members
+    private int length;
+    private int width;
+    
+    // Default constructor
+    public Rectangle() {
+        this.length = DEFAULT_SIZE;
+        this.width = DEFAULT_SIZE;
+    }
+    
+    // Constructor with two arguments
+    public Rectangle(int length, int width) {
+        this.length = length;
+        this.width = width;
+    }
+    
+    // Setter for length
+    public void setLength(int length) {
+        this.length = length;
+    }
+    
+    // Setter for width
+    public void setWidth(int width) {
+        this.width = width;
+    }
+    
+    // Setter for both length and width
+    public void setLength_Width(int length, int width) {
+        this.length = length;
+        this.width = width;
+    }
+    
+    // Getter for length
+    public int getLength() {
+        return this.length;
+    }
+    
+    // Getter for width
+    public int getWidth() {
+        return this.width;
+    }
+    
+    // Method to calculate area
+    public int findArea() {
+        return this.length * this.width;
+    }
+    
+    // Method to calculate perimeter
+    public int findPerimeter() {
+        return 2 * (this.length + this.width);
+    }
+    
+    // Overriding toString() method
+    @Override
+    public String toString() {
+        return "Rectangle[length=" + length + ", width=" + width + "]";
+    }
+    
+    // Overriding equals() method
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+			return true;
+		}
+        if (obj == null || getClass() != obj.getClass()) {
+			return false;
+		}
+        
+        Rectangle rectangle = (Rectangle) obj;
+        return length == rectangle.length && width == rectangle.width;
+    }
+}

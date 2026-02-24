@@ -1,0 +1,23 @@
+
+public class BankAccount {
+
+	private double balance; // Encapsulation principle: The variable balance is declared private, meaning it cannot be accessed or modified directly from outside the class
+
+	public BankAccount(double initialBalance) { // This is a constructor, which is automatically called when a BankAccount object is created, It initializes the balance when an object is created
+
+	if (initialBalance >= 0) {
+		this.balance = initialBalance ;
+	} else {
+		System.out.println("Invalid balance. Setting to 0.");
+		this.balance = 0;  // If initialBalance is valid (≥ 0) → Assign it to balance,If initialBalance is negative → Print a message and set balance = 0
+	}
+	}
+	    public void deposit(double amount) {
+
+		
+		
+	}
+	
+	
+	}
+}

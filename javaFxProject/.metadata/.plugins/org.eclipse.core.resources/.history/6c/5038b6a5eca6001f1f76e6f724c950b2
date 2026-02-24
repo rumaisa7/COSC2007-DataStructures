@@ -1,0 +1,219 @@
+package bagelcalculator;
+
+import javax.swing.*;
+import java.awt.*;
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class BagelCalculatorApp extends JFrame {
+    private static final long serialVersionUID = 1L; // Added to resolve serialVersionUID warning
+
+    // GUI Components
+    private JRadioButton radWhite, radWheat, radNoCoffee, radRegCoffee, radCappuccino, radCafeAuLait;
+    private JCheckBox chkCreamCheese, chkButter, chkBlueberry, chkRaspberry, chkPeach;
+    private JLabel lblSubtotal, lblTax, lblTotal;
+    private JButton btnCalculate, btnReset, btnExit, btnPrintFile, btnPrintPrinter;
+
+    public BagelCalculatorApp() {
+        setTitle("Sheridan Bagel Shop");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new GridLayout(4, 1));
+
+        // Adding panels to the main frame
+        add(createBagelPanel());
+        add(createCoffeePanel());
+        add(createToppingsPanel());
+        add(createSummaryAndButtonsPanel());
+
+        pack(); // Adjust size based on components
+        setVisible(true); // Make the GUI visible
+    }
+
+    // Create Bagel Selection Panel
+    private JPanel createBagelPanel() {
+        JPanel panel = new JPanel();
+        panel.setBorder(BorderFactory.createTitledBorder("Pick a Bagel"));
+
+        radWhite = new JRadioButton("White ($1.25)");
+        radWheat = new JRadioButton("Whole Wheat ($1.50)");
+        ButtonGroup group = new ButtonGroup();
+        group.add(radWhite);
+        group.add(radWheat);
+
+        panel.add(radWhite);
+        panel.add(radWheat);
+
+        return panel;
+    }
+
+    // Create Coffee Selection Panel
+    private JPanel createCoffeePanel() {
+        JPanel panel = new JPanel();
+        panel.setBorder(BorderFactory.createTitledBorder("Want Coffee with That?"));
+
+        radNoCoffee = new JRadioButton("None");
+        radRegCoffee = new JRadioButton("Regular ($1.25)");
+        radCappuccino = new JRadioButton("Cappuccino ($2.00)");
+        radCafeAuLait = new JRadioButton("Café au lait ($1.75)");
+
+        ButtonGroup group = new ButtonGroup();
+        group.add(radNoCoffee);
+        group.add(radRegCoffee);
+        group.add(radCappuccino);
+        group.add(radCafeAuLait);
+
+        radNoCoffee.setSelected(true); // Default selection
+
+        panel.add(radNoCoffee);
+        panel.add(radRegCoffee);
+        panel.add(radCappuccino);
+        panel.add(radCafeAuLait);
+
+        return panel;
+    }
+
+    // Create Toppings Selection Panel
+    private JPanel createToppingsPanel() {
+        JPanel panel = new JPanel();
+        panel.setBorder(BorderFactory.createTitledBorder("Pick Your Toppings"));
+
+        chkCreamCheese = new JCheckBox("Cream Cheese ($0.50)");
+        chkButter = new JCheckBox("Butter ($0.25)");
+        chkBlueberry = new JCheckBox("Blueberry Jam ($0.75)");
+        chkRaspberry = new JCheckBox("Raspberry Jam ($0.75)");
+        chkPeach = new JCheckBox("Peach Jelly ($0.75)");
+
+        panel.add(chkCreamCheese);
+        panel.add(chkButter);
+        panel.add(chkBlueberry);
+        panel.add(chkRaspberry);
+        panel.add(chkPeach);
+
+        return panel;
+    }
+
+    // Create Summary and Buttons Panel
+    private JPanel createSummaryAndButtonsPanel() {
+        JPanel panel = new JPanel(new GridLayout(2, 1));
+
+        // Price Summary Panel
+        JPanel summaryPanel = new JPanel(new GridLayout(3, 2));
+        summaryPanel.setBorder(BorderFactory.createTitledBorder("Price Summary"));
+
+        summaryPanel.add(new JLabel("Subtotal:"));
+        lblSubtotal = new JLabel("$0.00");
+        summaryPanel.add(lblSubtotal);
+
+        summaryPanel.add(new JLabel("Tax (13%):"));
+        lblTax = new JLabel("$0.00");
+        summaryPanel.add(lblTax);
+
+        summaryPanel.add(new JLabel("Total:"));
+        lblTotal = new JLabel("$0.00");
+        summaryPanel.add(lblTotal);
+
+        panel.add(summaryPanel);
+
+        // Buttons Panel
+        JPanel buttonPanel = new JPanel();
+
+        btnCalculate = new JButton("Calculate Total");
+        btnReset = new JButton("Reset Form");
+        btnExit = new JButton("Exit");
+        btnPrintFile = new JButton("Print Receipt (File)");
+        btnPrintPrinter = new JButton("Print Receipt (Printer)");
+
+        buttonPanel.add(btnCalculate);
+        buttonPanel.add(btnReset);
+        buttonPanel.add(btnExit);
+        buttonPanel.add(btnPrintFile);
+        buttonPanel.add(btnPrintPrinter);
+
+        panel.add(buttonPanel);
+
+        addListeners(); // Add action listeners to buttons
+
+        return panel;
+    }
+
+    // Add Action Listeners to Buttons
+    private void addListeners() {
+        btnCalculate.addActionListener(e -> calculateTotal());
+        btnReset.addActionListener(e -> resetForm());
+        btnExit.addActionListener(e -> System.exit(0));
+        btnPrintFile.addActionListener(e -> printReceiptToFile());
+        btnPrintPrinter.addActionListener(e -> JOptionPane.showMessageDialog(null, "Printing to Printer..."));
+    }
+
+    // Calculate the Total Price
+    private void calculateTotal() {
+        double subtotal = BagelCost() + CoffeeCost() + ToppingCost();
+        double tax = subtotal * 0.13;
+        double total = subtotal + tax;
+
+        lblSubtotal.setText(String.format("$%.2f", subtotal));
+        lblTax.setText(String.format("$%.2f", tax));
+        lblTotal.setText(String.format("$%.2f", total));
+    }
+
+    // Calculate Bagel Cost
+    private double BagelCost() {
+        if (radWhite.isSelected()) return 1.25;
+        if (radWheat.isSelected()) return 1.50;
+        return 0;
+    }
+
+    // Calculate Coffee Cost
+    private double CoffeeCost() {
+        if (radRegCoffee.isSelected()) return 1.25;
+        if (radCappuccino.isSelected()) return 2.00;
+        if (radCafeAuLait.isSelected()) return 1.75;
+        return 0;
+    }
+
+    // Calculate Toppings Cost
+    private double ToppingCost() {
+        double cost = 0;
+        if (chkCreamCheese.isSelected()) cost += 0.50;
+        if (chkButter.isSelected()) cost += 0.25;
+        if (chkBlueberry.isSelected()) cost += 0.75;
+        if (chkRaspberry.isSelected()) cost += 0.75;
+        if (chkPeach.isSelected()) cost += 0.75;
+        return cost;
+    }
+
+    // Reset the Form
+    private void resetForm() {
+        radWhite.setSelected(false);
+        radWheat.setSelected(false);
+        radNoCoffee.setSelected(true);
+        chkCreamCheese.setSelected(false);
+        chkButter.setSelected(false);
+        chkBlueberry.setSelected(false);
+        chkRaspberry.setSelected(false);
+        chkPeach.setSelected(false);
+        lblSubtotal.setText("$0.00");
+        lblTax.setText("$0.00");
+        lblTotal.setText("$0.00");
+    }
+
+    // Print Receipt to File
+    private void printReceiptToFile() {
+        try {
+            FileWriter writer = new FileWriter("Receipt.txt");
+            writer.write("Sheridan Bagel Shop Receipt\n");
+            writer.write("-----------------------------\n");
+            writer.write("Subtotal: " + lblSubtotal.getText() + "\n");
+            writer.write("Tax: " + lblTax.getText() + "\n");
+            writer.write("Total: " + lblTotal.getText() + "\n");
+            writer.close();
+            JOptionPane.showMessageDialog(null, "Receipt saved to file.");
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+    }
+
+    public static void main(String[] args) {
+        new BagelCalculatorApp();
+    }
+}

@@ -1,0 +1,11 @@
+package firstjava;
+
+public class Address {
+    public static void main(String[] args) {
+        // Create an Address object
+        Address address = new Address("123 Main St", "Springfield", "IL", "62704");
+        
+        // Print the Address object
+        System.out.println(address);
+    }
+}
